@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane stylesheets="@../views/styles.css"
+            xmlns="http://javafx.com/javafx/20"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.gui.controllers.AdminScreeningsController">
+
+    <VBox alignment="TOP_CENTER" spacing="16"
+          style="-fx-background-color: linear-gradient(to bottom, #2b2d30, #1a1a1a);
+                 -fx-padding: 30;"
+          prefWidth="760" prefHeight="640">
+
+        <Text text="Расписание сеансов"
+              style="-fx-fill: linear-gradient(to right, #6495ED, #7b68ee); -fx-font-weight: bold;">
+            <font><Font size="28" /></font>
+        </Text>
+
+        <TableView fx:id="screeningsTable" prefHeight="330" styleClass="dark-table">
+            <columns>
+                <TableColumn fx:id="movieColumn" text="Фильм" prefWidth="340" />
+                <TableColumn fx:id="timeColumn" text="Начало" prefWidth="180" />
+                <TableColumn fx:id="priceColumn" text="Цена" prefWidth="140" />
+            </columns>
+            <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY" /></columnResizePolicy>
+        </TableView>
+
+        <HBox spacing="10" alignment="CENTER">
+            <ComboBox fx:id="movieBox" promptText="Фильм" prefWidth="230" />
+            <DatePicker fx:id="datePicker" prefWidth="150" />
+            <TextField fx:id="timeField" promptText="ЧЧ:ММ" prefWidth="100" styleClass="text-custom" />
+            <TextField fx:id="priceField" promptText="Цена" prefWidth="110" styleClass="text-custom" />
+        </HBox>
+
+        <HBox spacing="14" alignment="CENTER">
+            <Button fx:id="backButton" text="Назад" styleClass="button-logout" onAction="#onBackClick" />
+            <Button text="Очистить" styleClass="button-custom" onAction="#onClear" />
+            <Button fx:id="deleteButton" text="Удалить" styleClass="button-logout" onAction="#onDelete" />
+            <Button fx:id="saveButton" text="Добавить" styleClass="button-custom" onAction="#onSave" />
+        </HBox>
+    </VBox>
+</AnchorPane>

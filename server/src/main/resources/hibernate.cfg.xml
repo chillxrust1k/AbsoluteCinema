@@ -1,0 +1,25 @@
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<!--
+    Параметры подключения к БД НЕ хранятся в репозитории.
+    Они берутся из переменных окружения (см. SessionConfig):
+      DB_URL      (по умолчанию jdbc:mysql://localhost:3306/cinema?createDatabaseIfNotExist=true)
+      DB_USER     (по умолчанию root)
+      DB_PASSWORD (обязательно задать)
+-->
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+        <property name="hibernate.show_sql">false</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <mapping class="com.server.model.entities.User"/>
+        <mapping class="com.server.model.entities.Person"/>
+        <mapping class="com.server.model.entities.Role"/>
+        <mapping class="com.server.model.entities.Movie"/>
+        <mapping class="com.server.model.entities.Screening"/>
+        <mapping class="com.server.model.entities.Seat"/>
+        <mapping class="com.server.model.entities.Ticket"/>
+    </session-factory>
+</hibernate-configuration>

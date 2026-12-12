@@ -1,0 +1,32 @@
+# Поднимает MySQL и сервер одной командой:  docker compose up --build
+# Клиент (JavaFX) запускается на компьютере отдельно: cd client && mvn javafx:run
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?Задайте DB_PASSWORD в .env}
+      MYSQL_DATABASE: cinema
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD}"]
+      interval: 5s
+      retries: 20
+
+  server:
+    build: ./server
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/cinema?useUnicode=true&characterEncoding=utf8
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Задайте ADMIN_PASSWORD в .env}
+    ports:
+      - "5555:5555"
+
+volumes:
+  db-data:
