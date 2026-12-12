@@ -51,9 +51,21 @@
 
 ## Запуск
 
-Нужны JDK 21 и Maven (можно встроенный в IntelliJ IDEA).
+### Быстрый старт из релиза
 
-### Вариант 1: сервер и MySQL в Docker
+В [Releases](../../releases) лежат готовые `cinema-server.jar` и `cinema-client.jar`. Нужна только Java 21 и MySQL.
+
+```bash
+export DB_PASSWORD=ваш_пароль ADMIN_PASSWORD=пароль_админа
+java -jar cinema-server.jar   # сервер на порту 5555
+java -jar cinema-client.jar   # клиент (Windows, Linux, macOS)
+```
+
+### Сборка из исходников
+
+Нужны JDK 21 и Maven (можно встроенный в IntelliJ IDEA). Клиентский jar для всех ОС собирается командой `cd client && mvn -Pdist package`.
+
+#### Вариант 1: сервер и MySQL в Docker
 
 ```bash
 cp .env.example .env        # задайте DB_PASSWORD и ADMIN_PASSWORD
@@ -61,7 +73,7 @@ docker compose up --build   # MySQL + сервер на порту 5555
 cd client && mvn javafx:run
 ```
 
-### Вариант 2: всё локально
+#### Вариант 2: всё локально
 
 ```bash
 # MySQL уже установлен; база cinema создастся сама
